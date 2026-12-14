@@ -29,13 +29,16 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Fixed
 
-- `dependabot-auto-merge.yml` now runs on `pull_request_target` instead of
-  `pull_request`, so it gets repo secrets and a writable `GITHUB_TOKEN` on
-  Dependabot-opened PRs. It passes `REBASE_TOKEN` to the shared workflow as
-  `MERGE_TOKEN`, so its merges trigger other workflows: CI on the
-  `dependabot-updates` aggregate PR, and `dependabot-main-release.yml` for
-  security updates merged into `main`. Before this, those releases never
-  fired. Projects built from the kit need the `REBASE_TOKEN` secret set.
+- The Dependabot auto-merge caller is renamed to `auto-merge-dependabot.yml`.
+  It runs on `pull_request` (GitHub blocks `pull_request_target` on public
+  repos), gates on the PR author rather than `github.actor`, and grants every
+  permission the shared workflow requests (`checks`, `statuses` and
+  `actions: read` were missing, so every run ended in `startup_failure`). It
+  passes `REBASE_TOKEN` to the shared workflow as `MERGE_TOKEN`, so its merges
+  trigger other workflows: CI on the `dependabot-updates` aggregate PR, and
+  `dependabot-main-release.yml` for security updates merged into `main`.
+  Projects built from the kit need `REBASE_TOKEN` set as both an Actions and a
+  Dependabot secret.
 - `MatomoService` caches under a key derived from `APP_URL`, `APP_NAME`,
   `MATOMO_URL`, `MATOMO_AUTH_TOKEN` and the configured goals, so changing any
   of them takes effect at once instead of serving the old site ID or a cached
