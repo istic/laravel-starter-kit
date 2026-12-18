@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "istic/laravel-starter-kit",
     "type": "project",
-    "description": "A Laravel 13 starter kit with version exposure, OpenTelemetry, a dev-only Cloudflare tunnel, and CI/CD pre-wired.",
+    "description": "A Laravel 13 starter kit with Fortify sign-in and passkeys, version exposure, OpenTelemetry, a dev-only Cloudflare tunnel, and CI/CD pre-wired.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

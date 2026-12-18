@@ -10,6 +10,15 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Added
 
+- Sign-in with Laravel Fortify: log in, registration, password reset, email
+  verification and password confirmation, as Blade + Bootstrap pages, plus a
+  verified-only `/dashboard` and a `/profile` page for name, email and
+  password. Two-factor is available in Fortify but off.
+- Passkeys, on by default: sign in from the login page (button or the email
+  field's autofill), and add or remove passkeys on the profile page after
+  confirming the password. Passwords keep working. Passkeys only work when
+  people browse the app at exactly `APP_URL`; set
+  `PASSKEYS_USER_HANDLE_SECRET` before rotating `APP_KEY`.
 - Matomo analytics: `App\Services\MatomoService` finds or creates the Matomo
   site for `APP_URL`, ensures goals from `config('services.matomo.goals')`
   exist, and caches the result. Enabled by `MATOMO_URL` and
@@ -21,6 +30,10 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Changed
 
+- Bootstrap 5.3 replaces Tailwind. `tailwindcss` and `@tailwindcss/vite` are
+  gone, pages share `layouts/guest` and `layouts/app`, and dark mode follows
+  the OS setting via `data-bs-theme`. Projects already built from the kit keep
+  Tailwind unless they switch themselves.
 - The `istic/shared-workflows` callers (`auto-rebase-dependabot.yml`,
   `auto-merge-dependabot.yml`) pin `@v1` instead of `@main`. The README has a
   new "Shared workflows" section on which shared workflows to use and how.

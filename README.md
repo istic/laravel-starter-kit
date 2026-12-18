@@ -1,8 +1,9 @@
 # Laravel Starter Kit
 
-A Laravel 13 starter kit with version exposure, OpenTelemetry (backend + browser),
-a dev-only Cloudflare tunnel, Pest test config, and a full CI/CD + Dependabot
-pipeline pre-wired. Infra/ops scope only — no frontend framework opinion.
+A Laravel 13 starter kit with sign-in (Laravel Fortify, with passkeys), version
+exposure, OpenTelemetry (backend + browser), a dev-only Cloudflare tunnel, Pest
+test config, and a full CI/CD + Dependabot pipeline pre-wired. Pages are plain
+Blade + Bootstrap 5.3; there's no SPA framework (Inertia, React, Vue, Livewire).
 
 ## Changelog
 
@@ -127,6 +128,68 @@ The kit keeps its own `test` job in `ci.yml` rather than calling
 To apply the standard branch rulesets to a new repo, run
 `scripts/create-standard-rulesets.sh OWNER/REPO` from a checkout of
 `istic/shared-workflows` (needs `gh` as a repo admin, and `jq`).
+
+## Authentication
+
+Sign-in is [Laravel Fortify](https://laravel.com/docs/fortify), which owns every
+auth route and controller. The kit supplies the rest:
+
+- **Pages** — Blade + Bootstrap views in `resources/views/auth/` (log in,
+  register, forgot/reset password, verify email, confirm password), plus
+  `/dashboard` (where sign-in lands) and `/profile` (name, email, password and
+  passkeys). Fortify is pointed at them in `app/Providers/FortifyServiceProvider.php`.
+- **Rules** — the actions in `app/Actions/Fortify/` (who can register, password
+  rules, profile updates).
+- **Features** — `config/fortify.php`: registration, password reset, email
+  verification, profile and password updates, and passkeys are on. `/dashboard`
+  and `/profile` need a verified email address.
+
+### Passkeys
+
+People can add passkeys on their profile page and then sign in with one from
+the login page, either with the "Sign in with a passkey" button or by picking a
+passkey from the email field's autofill list. Passwords keep working: a passkey
+is an extra way in, and account recovery is the ordinary password reset.
+Adding or removing a passkey asks for the password first.
+
+- **`APP_URL` must be exactly the address people use**, scheme, host and port
+  included. Passkeys are bound to `APP_URL`'s host and only verify from that
+  origin, so `localhost` vs `127.0.0.1`, or the app's own URL vs its
+  `vite-<app>.istic.dev` / tunnel hostname, breaks them. The login page shows
+  the browser's error ("Passkeys can't be used on …") when this is wrong.
+- **`PASSKEYS_USER_HANDLE_SECRET`** defaults to `APP_KEY`. Set it explicitly
+  before you ever rotate `APP_KEY`, or existing passkeys stop matching their users.
+- Browsers without passkey support don't see the passkey controls.
+- `laravel/passkeys`, which Fortify uses for this, is still pre-1.0, so its
+  API may change between minor versions.
+
+The browser side is `resources/js/passkeys.js`, using
+[`@laravel/passkeys`](https://www.npmjs.com/package/@laravel/passkeys).
+
+### Two-factor authentication
+
+Off by default. To turn it on, uncomment `Features::twoFactorAuthentication()`
+in `config/fortify.php`, publish and run the two-factor columns migration
+(`php artisan vendor:publish --tag=fortify-migrations`, keep only that one),
+add `TwoFactorAuthenticatable` to `App\Models\User`, and write the challenge
+and management views (`Fortify::twoFactorChallengeView()`).
+
+### Removing auth
+
+For a project that doesn't want sign-in:
+
+1. `composer remove laravel/fortify` and `npm uninstall @laravel/passkeys`.
+2. Delete `app/Actions/Fortify/`, `app/Providers/FortifyServiceProvider.php`
+   (and its line in `bootstrap/providers.php`), `config/fortify.php`, the
+   `*_create_passkeys_table.php` migration, `resources/views/auth/`,
+   `resources/views/profile/`, `resources/views/dashboard.blade.php`,
+   `resources/js/passkeys.js` (and its import in `resources/js/app.js`), and
+   `tests/Feature/Auth/`, `tests/Feature/DashboardTest.php` and
+   `tests/Feature/ProfileTest.php`.
+3. In `routes/web.php`, remove the `dashboard`, `profile` and `profile.passkeys`
+   routes. In `App\Models\User`, remove `MustVerifyEmail`, `PasskeyUser` and
+   `PasskeyAuthenticatable`.
+4. Remove the `PASSKEYS_USER_HANDLE_SECRET` comment from `.env.example`.
 
 ## Local development
 
