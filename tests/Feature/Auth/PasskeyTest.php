@@ -122,3 +122,23 @@ test('users cannot delete another user\'s passkey', function () {
 
     expect(Passkey::find($passkey->id))->not->toBeNull();
 });
+
+test('removing a passkey after the confirmation expired returns to the profile once confirmed', function () {
+    $user = User::factory()->create();
+    $passkey = passkeyFor($user);
+
+    // The Remove form was rendered while confirmed, but the confirmation has
+    // since expired: the DELETE is sent to confirm the password first.
+    actingAs($user)
+        ->from('/profile')
+        ->delete(route('passkey.destroy', $passkey))
+        ->assertRedirect('/user/confirm-password');
+
+    // For a non-GET request Laravel remembers the previous page, not the
+    // DELETE URL, so confirming goes back to the profile rather than a 405.
+    actingAs($user)
+        ->post('/user/confirm-password', ['password' => 'password'])
+        ->assertRedirect('/profile');
+
+    expect(Passkey::find($passkey->id))->not->toBeNull();
+});

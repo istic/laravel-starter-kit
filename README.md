@@ -157,6 +157,9 @@ Adding or removing a passkey asks for the password first.
   origin, so `localhost` vs `127.0.0.1`, or the app's own URL vs its
   `vite-<app>.istic.dev` / tunnel hostname, breaks them. The login page shows
   the browser's error ("Passkeys can't be used on …") when this is wrong.
+  `.env.example`'s `APP_URL=http://localhost` matches Sail (port 80); with
+  `composer dev` (`php artisan serve` on port 8000) set
+  `APP_URL=http://localhost:8000` and browse to exactly that.
 - **`PASSKEYS_USER_HANDLE_SECRET`** defaults to `APP_KEY`. Set it explicitly
   before you ever rotate `APP_KEY`, or existing passkeys stop matching their users.
 - Browsers without passkey support don't see the passkey controls.
