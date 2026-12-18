@@ -33,6 +33,12 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Fixed
 
+- The production image builds assets on `node:24-alpine` (LTS) instead of
+  `node:25-alpine`, which stopped getting updates on 1 June 2026.
+  Dependabot no longer proposes Node major-version bumps for the Docker
+  images, since it twice moved this to an odd-numbered, short-lived release;
+  move Node majors by hand, to an LTS release.
+
 - The Dependabot auto-merge caller is renamed to `auto-merge-dependabot.yml`.
   It runs on `pull_request` (GitHub blocks `pull_request_target` on public
   repos), gates on the PR author rather than `github.actor`, and grants every
