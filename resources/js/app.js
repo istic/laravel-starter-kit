@@ -13,5 +13,7 @@ try {
     console.error('[otel] Failed to initialize browser error reporting:', err);
 }
 
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
 // If you add a router or auth layer, extend the config above with:
 // getContext: () => ({ route: currentRoute, userId: currentUserId }),
