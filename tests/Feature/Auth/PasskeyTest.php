@@ -142,3 +142,11 @@ test('removing a passkey after the confirmation expired returns to the profile o
 
     expect(Passkey::find($passkey->id))->not->toBeNull();
 });
+
+test('passkey sign-in is rate limited per IP even when the credential id changes', function () {
+    $statuses = collect(range(1, 31))->map(fn () => $this->postJson('/passkeys/login', [
+        'credential' => ['id' => bin2hex(random_bytes(16))],
+    ])->status());
+
+    expect($statuses->last())->toBe(429);
+});

@@ -51,11 +51,17 @@ class FortifyServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('passkeys', function (Request $request) {
-            $credentialId = $request->input('credential.id');
+            // credential.id comes from the request body, so a client can send a
+            // new one each time: limit by IP too, or the per-credential bucket
+            // alone could be sidestepped. 30/min per IP leaves room for the
+            // options request every login page load makes for autofill.
+            $limits = [Limit::perMinute(30)->by('passkeys-ip|'.$request->ip())];
 
-            return Limit::perMinute(10)->by(
-                ($credentialId ?: $request->session()->getId()).'|'.$request->ip()
-            );
+            if ($credentialId = $request->input('credential.id')) {
+                $limits[] = Limit::perMinute(10)->by('passkeys-credential|'.$credentialId.'|'.$request->ip());
+            }
+
+            return $limits;
         });
     }
 }
