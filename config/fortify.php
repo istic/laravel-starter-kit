@@ -167,6 +167,9 @@ return [
         Features::emailVerification(),
         Features::updateProfileInformation(),
         Features::updatePasswords(),
+        Features::passkeys([
+            'confirmPassword' => true,
+        ]),
         // Two-factor (TOTP) is off by default. Enabling it also needs the
         // two-factor columns migration (php artisan vendor:publish
         // --tag=fortify-migrations), TwoFactorAuthenticatable on User, and

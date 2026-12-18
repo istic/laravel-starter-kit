@@ -14,6 +14,9 @@ try {
 }
 
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import { initPasskeys } from './passkeys';
+
+initPasskeys();
 
 // If you add a router or auth layer, extend the config above with:
 // getContext: () => ({ route: currentRoute, userId: currentUserId }),

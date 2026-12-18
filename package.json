@@ -19,6 +19,7 @@
     },
     "dependencies": {
         "@istic-co/otel-browser-errors": "^0.3.0",
+        "@laravel/passkeys": "^0.4.1",
         "bootstrap": "^5.3.9"
     }
 }

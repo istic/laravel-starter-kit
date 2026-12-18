@@ -11,12 +11,20 @@
                 <div class="alert alert-success">{{ session('status') }}</div>
             @endif
 
+            @if (Route::has('passkey.login'))
+                <div data-passkey-login-section class="mb-4">
+                    <button type="button" data-passkey-login class="btn btn-outline-primary w-100">Sign in with a passkey</button>
+                    <div data-passkey-error class="text-danger small mt-2" role="alert" hidden></div>
+                    <div class="text-center text-body-secondary small mt-3">or use your password</div>
+                </div>
+            @endif
+
             <form method="POST" action="{{ route('login') }}">
                 @csrf
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username webauthn"
                         class="form-control @error('email') is-invalid @enderror">
                     @error('email')
                         <div class="invalid-feedback">{{ $message }}</div>
