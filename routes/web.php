@@ -9,3 +9,7 @@ Route::get('/', function () {
 Route::get('/version', function () {
     return response()->json(config('version'));
 })->name('version');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+});

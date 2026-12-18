@@ -16,4 +16,4 @@ it('links to login and register for guests', function () {
         ->assertOk()
         ->assertSee(route('login'), false)
         ->assertSee(route('register'), false);
-})->todo();
+});
