@@ -21,6 +21,10 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Changed
 
+- The `istic/shared-workflows` callers (`auto-rebase-dependabot.yml`,
+  `auto-merge-dependabot.yml`) pin `@v1` instead of `@main`. The README has a
+  new "Shared workflows" section on which shared workflows to use and how.
+
 - CI no longer runs on `pull_request` `edited` events. A title or description
   edit created a new run on the same commit with `test` skipped, and a skipped
   job counts as passing for required checks, which could hide an earlier test

@@ -89,6 +89,45 @@ installs the extension via `install-php-extensions opentelemetry` before running
 - **Frontend OTEL CORS allow-list** (one-time, per project) — the OTLP ingest endpoint (`otlp.svc.istic.systems`) only accepts POSTs from allow-listed origins. Set `browser_otel: true` on the app's entry in `aquarion/autopelago`'s `host_vars/<host>/laravel_apps.yml` (staging inherits the flag from the parent app entry unless overridden). Without this, every browser error report fails silently — `reportError` never throws, by design, so there's no console signal that CORS is rejecting requests.
 - Confirm `aquarion/autopelago` has provisioned the target staging/production host before the CI deploy jobs will succeed.
 
+## Shared workflows
+
+Use the reusable workflows in
+[`istic/shared-workflows`](https://github.com/istic/shared-workflows) rather
+than copying workflow logic into the project. A fix made there then reaches
+every repo that calls it. Its README documents each workflow's inputs,
+secrets and required permissions.
+
+Pin callers to the major version tag, `@v1`, not `@main`, so `main` there can
+change without breaking you. Dependabot's `github-actions` updates open the PR
+when a new major version comes out.
+
+Already wired in this kit:
+
+- **`auto-rebase-dependabot`** (`.github/workflows/auto-rebase-dependabot.yml`)
+  keeps the single `dependabot-updates` branch and PR in sync with `main`.
+- **`auto-merge-dependabot`** (`.github/workflows/auto-merge-dependabot.yml`)
+  merges Dependabot PRs once every other check passes.
+
+Both need `REBASE_TOKEN` (see the placeholders above), stored as a Dependabot
+secret as well as an Actions secret.
+
+Worth adding per project:
+
+- **`claude-code-review`**: Claude reviews a PR when it is marked ready for
+  review. The calling job must grant `contents: read`,
+  `pull-requests: write`, `issues: read` and `id-token: write` (the last even
+  if you don't use federation, or the run fails at startup).
+- **`auto-manage-artifacts`**: deletes workflow artifacts older than 7 days.
+  Call it on a `schedule` and grant `actions: write`.
+
+The kit keeps its own `test` job in `ci.yml` rather than calling
+`laravel-tests`, because it also runs Pint, PHPStan and Biome and installs
+`ext-opentelemetry`.
+
+To apply the standard branch rulesets to a new repo, run
+`scripts/create-standard-rulesets.sh OWNER/REPO` from a checkout of
+`istic/shared-workflows` (needs `gh` as a repo admin, and `jq`).
+
 ## Local development
 
 This repo ships a [`pre-commit`](https://pre-commit.com) config (Pint, PHPStan, Biome, Composer lock validation, actionlint, detect-secrets, graphify). Install the hooks once per clone:
