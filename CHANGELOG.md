@@ -19,6 +19,9 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
   confirming the password. Passwords keep working. Passkeys only work when
   people browse the app at exactly `APP_URL`; set
   `PASSKEYS_USER_HANDLE_SECRET` before rotating `APP_KEY`.
+- A Playwright browser test (`npm run test:browser`, also run in CI) that
+  adds a passkey, signs in with it and removes it using Chromium's virtual
+  authenticator.
 - Matomo analytics: `App\Services\MatomoService` finds or creates the Matomo
   site for `APP_URL`, ensures goals from `config('services.matomo.goals')`
   exist, and caches the result. Enabled by `MATOMO_URL` and

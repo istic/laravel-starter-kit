@@ -169,6 +169,11 @@ Adding or removing a passkey asks for the password first.
 The browser side is `resources/js/passkeys.js`, using
 [`@laravel/passkeys`](https://www.npmjs.com/package/@laravel/passkeys).
 
+`tests/Browser/passkeys.spec.js` runs a real passkey round trip in Chromium
+with a virtual authenticator (add a passkey, sign in through autofill and
+through the button, remove it). CI runs it, so a Dependabot bump of either
+passkeys package that breaks their protocol fails the build.
+
 ### Two-factor authentication
 
 Off by default. To turn it on, uncomment `Features::twoFactorAuthentication()`
@@ -187,8 +192,11 @@ For a project that doesn't want sign-in:
    `*_create_passkeys_table.php` migration, `resources/views/auth/`,
    `resources/views/profile/`, `resources/views/dashboard.blade.php`,
    `resources/js/passkeys.js` (and its import in `resources/js/app.js`), and
-   `tests/Feature/Auth/`, `tests/Feature/DashboardTest.php` and
-   `tests/Feature/ProfileTest.php`.
+   `tests/Feature/Auth/`, `tests/Feature/DashboardTest.php`,
+   `tests/Feature/ProfileTest.php` and `tests/Browser/passkeys.spec.js`. If
+   nothing else uses Playwright, also `npm uninstall @playwright/test` and
+   delete `playwright.config.js`, the `test:browser` script and the two
+   Playwright steps in `.github/workflows/ci.yml`.
 3. In `routes/web.php`, remove the `dashboard`, `profile` and `profile.passkeys`
    routes. In `App\Models\User`, remove `MustVerifyEmail`, `PasskeyUser` and
    `PasskeyAuthenticatable`.
@@ -223,7 +231,13 @@ composer stan         # PHPStan (Larastan), level 4
 composer test         # Pest, parallel
 npm run lint:check    # Biome lint
 npm run format:check  # Biome format check
+npm run test:browser  # Playwright passkey round trip
 ```
+
+`npm run test:browser` needs built assets (`npm run build`), a migrated
+database and a browser (`npx playwright install chromium`, once). It starts
+its own server on `http://localhost:8000`, or reuses one already running
+there outside CI, which then needs `APP_URL=http://localhost:8000`.
 
 ## Version endpoint
 

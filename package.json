@@ -8,11 +8,13 @@
         "format": "biome format --write resources/",
         "format:check": "biome format resources/",
         "lint": "biome lint --write resources/",
-        "lint:check": "biome lint resources/"
+        "lint:check": "biome lint resources/",
+        "test:browser": "playwright test"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.8",
         "@istic-co/annealer": "^2.0.0",
+        "@playwright/test": "^1.66.1",
         "concurrently": "^10.0.7",
         "laravel-vite-plugin": "^3.2",
         "vite": "^8.3.8"
