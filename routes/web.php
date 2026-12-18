@@ -12,4 +12,5 @@ Route::get('/version', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/profile', 'profile.edit')->name('profile');
 });
