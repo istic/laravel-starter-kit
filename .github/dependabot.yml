@@ -23,3 +23,9 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "dependabot-updates"
+    ignore:
+      # Dependabot can't tell LTS from short-lived odd-numbered Node
+      # releases, and has twice bumped this image to node:25. Move Node
+      # majors by hand, to an LTS release.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

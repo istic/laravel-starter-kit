@@ -10,6 +10,18 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Added
 
+- Sign-in with Laravel Fortify: log in, registration, password reset, email
+  verification and password confirmation, as Blade + Bootstrap pages, plus a
+  verified-only `/dashboard` and a `/profile` page for name, email and
+  password. Two-factor is available in Fortify but off.
+- Passkeys, on by default: sign in from the login page (button or the email
+  field's autofill), and add or remove passkeys on the profile page after
+  confirming the password. Passwords keep working. Passkeys only work when
+  people browse the app at exactly `APP_URL`; set
+  `PASSKEYS_USER_HANDLE_SECRET` before rotating `APP_KEY`.
+- A Playwright browser test (`npm run test:browser`, also run in CI) that
+  adds a passkey, signs in with it and removes it using Chromium's virtual
+  authenticator.
 - Matomo analytics: `App\Services\MatomoService` finds or creates the Matomo
   site for `APP_URL`, ensures goals from `config('services.matomo.goals')`
   exist, and caches the result. Enabled by `MATOMO_URL` and
@@ -21,6 +33,14 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
 
 ### Changed
 
+- Bootstrap 5.3 replaces Tailwind. `tailwindcss` and `@tailwindcss/vite` are
+  gone, pages share `layouts/guest` and `layouts/app`, and dark mode follows
+  the OS setting via `data-bs-theme`. Projects already built from the kit keep
+  Tailwind unless they switch themselves.
+- The `istic/shared-workflows` callers (`auto-rebase-dependabot.yml`,
+  `auto-merge-dependabot.yml`) pin `@v1` instead of `@main`. The README has a
+  new "Shared workflows" section on which shared workflows to use and how.
+
 - CI no longer runs on `pull_request` `edited` events. A title or description
   edit created a new run on the same commit with `test` skipped, and a skipped
   job counts as passing for required checks, which could hide an earlier test
@@ -28,6 +48,12 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
   a commit or re-run the workflow instead.
 
 ### Fixed
+
+- The production image builds assets on `node:24-alpine` (LTS) instead of
+  `node:25-alpine`, which stopped getting updates on 1 June 2026.
+  Dependabot no longer proposes Node major-version bumps for the Docker
+  images, since it twice moved this to an odd-numbered, short-lived release;
+  move Node majors by hand, to an LTS release.
 
 - The Dependabot auto-merge caller is renamed to `auto-merge-dependabot.yml`.
   It runs on `pull_request` (GitHub blocks `pull_request_target` on public

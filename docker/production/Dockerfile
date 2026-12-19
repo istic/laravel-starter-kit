@@ -5,7 +5,7 @@
 # ARG, Dependabot does not bump it; PHP upgrades are a .php-version change.
 ARG PHP_VERSION
 
-FROM node:25-alpine AS node-deps
+FROM node:24-alpine AS node-deps
 WORKDIR /var/www/html
 COPY package.json package-lock.json ./
 RUN npm ci

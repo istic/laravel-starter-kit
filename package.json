@@ -8,18 +8,20 @@
         "format": "biome format --write resources/",
         "format:check": "biome format resources/",
         "lint": "biome lint --write resources/",
-        "lint:check": "biome lint resources/"
+        "lint:check": "biome lint resources/",
+        "test:browser": "playwright test"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@istic-co/annealer": "^2.0.0",
-        "@tailwindcss/vite": "^4.3.5",
+        "@playwright/test": "^1.66.1",
         "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^3.2",
-        "tailwindcss": "^4.3.4",
         "vite": "^8.4.4"
     },
     "dependencies": {
-        "@istic-co/otel-browser-errors": "^0.3.0"
+        "@istic-co/otel-browser-errors": "^0.3.0",
+        "@laravel/passkeys": "^0.4.1",
+        "bootstrap": "^5.3.9"
     }
 }

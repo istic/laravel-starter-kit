@@ -10,13 +10,13 @@ Every new Laravel project (Bloom, alchemistic, others) re-implements the same ha
 ## Goals
 
 - One `composer create-project` command produces a fresh Laravel 13 app with these ops patterns already wired in.
-- Infra/ops scope only — no frontend framework opinions (no Inertia/React baked in), so the kit stays useful regardless of what frontend stack a given project needs.
+- Infra/ops scope, plus default sign-in (Fortify with passkeys) on plain Blade + Bootstrap pages — no SPA framework (Inertia/React/Vue/Livewire) baked in. Amended 2026-12-18; see `docs/superpowers/specs/2026-12-18-fortify-passkey-auth-design.md`.
 - Each piece should match an existing, proven pattern (from Bloom or alchemistic) rather than invent something new, except where explicitly noted.
 
 ## Non-goals
 
 - No interactive installer/setup wizard. Placeholder values (app name, tunnel ID, GHCR image name, deploy secrets) are documented in the README and filled in by hand.
-- No frontend stack (Inertia, React, Tailwind) — deliberately left out of this kit's scope.
+- No SPA framework (Inertia, React, Vue, Livewire). Blade + Bootstrap is the default (amended 2026-12-18 from "no frontend stack"; see `docs/superpowers/specs/2026-12-18-fortify-passkey-auth-design.md`).
 - No new Argo Tunnel production pattern — production deploy stays SSH/GHCR-based, matching Bloom; the tunnel is dev-only.
 - Server/host provisioning is out of scope — that's owned by `aquarion/autopelago` (Ansible), which must run once per new host before the CI/CD deploy jobs in this kit can SSH in and run containers.
 
