@@ -73,6 +73,14 @@ The kit has no tagged releases yet, so earlier entries are grouped by date.
   cache at once can't create duplicate Matomo sites or goals. A request that
   waits more than 10 seconds for the lock renders without the tracker and
   caches nothing.
+- Security updates for the 54 advisories `composer audit` reported against 11
+  packages, via the `dependabot-updates` aggregate: `laravel/framework`
+  13.43.0 → 13.48.0, the Symfony 7.4 components (`http-foundation`,
+  `http-kernel`, `mime`, `routing`, `mailer`, `error-handler`) → 7.4.27,
+  `guzzlehttp/guzzle` 8.5.2 → 8.8.1, `league/commonmark` 2.10.7 → 2.10.15,
+  `nesbot/carbon` 3.15.1 → 3.16.0 and `vlucas/phpdotenv` 5.8.0 → 5.8.1.
+  `composer audit` is clean afterwards. Projects built from the kit should run
+  `composer update` within their existing constraints.
 
 ## 2026-10-29
 
