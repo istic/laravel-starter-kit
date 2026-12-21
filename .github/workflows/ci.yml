@@ -73,6 +73,14 @@ jobs:
       - name: Run tests
         run: composer test
 
+      # A real WebAuthn round trip (virtual authenticator) between the browser
+      # and server passkey packages, which the PHP tests can't exercise.
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: npm run test:browser
+
   build-and-push:
     needs: [test]
     runs-on: ubuntu-latest
