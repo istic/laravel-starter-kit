@@ -17,11 +17,11 @@
         "@playwright/test": "^1.66.1",
         "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^3.2",
-        "vite": "^8.4.4"
+        "vite": "^8.4.5"
     },
     "dependencies": {
         "@istic-co/otel-browser-errors": "^0.3.0",
-        "@laravel/passkeys": "^0.4.1",
+        "@laravel/passkeys": "^0.4.2",
         "bootstrap": "^5.3.9"
     }
 }
