@@ -20,7 +20,7 @@
         "vite": "^8.4.5"
     },
     "dependencies": {
-        "@istic-co/otel-browser-errors": "^0.3.0",
+        "@istic-co/otel-browser-errors": "^0.3.2",
         "@laravel/passkeys": "^0.4.2",
         "bootstrap": "^5.3.9"
     }
